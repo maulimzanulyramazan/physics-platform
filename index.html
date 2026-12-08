@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ElectroLab — Физика Платформасы</title>
+  <title>ElectroLab — Physics Education Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #f4f8ff;
+      --bg-cream: #faf8f5;
+      --bg-soft-blue: #eef4fa;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --border: #dbeafe;
+      --text-dark: #162436;
+      --text-muted: #5a6b82;
+      --blue-accent: #2c6cb0;
+      --gold-btn: #f8d47c;
+      --gold-btn-hover: #f3c65f;
+      --border: #e5eaf1;
       --success-bg: #dcfce7;
       --success-border: #16a34a;
       --danger-bg: #fee2e2;
@@ -25,204 +29,403 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
       line-height: 1.65;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.08) 0%, transparent 32%),
-        radial-gradient(circle at 88% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 34%),
-        linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(166, 200, 232, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 12% 18%, rgba(248, 224, 172, 0.35) 0%, transparent 42%),
+        linear-gradient(135deg, #fbf9f5 0%, #f2f6fb 100%);
+      min-height: 100vh;
     }
 
+    /* Жоғарғы навигация панелі */
     header {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 14px 28px;
       display: flex;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      color: #274060;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #1c2e46;
+      letter-spacing: -0.3px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 6px 2px;
+      cursor: pointer;
+      position: relative;
+      border-radius: 0;
+    }
+
+    .top-nav button:hover,
+    .top-nav button.active {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .top-nav button.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      background: #274060;
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .brand h1 { margin: 0; font-size: 19px; }
-    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
-
-    .menu-toggle-btn {
-      width: 44px;
-      height: 44px;
-      padding: 0;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #274060;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      border-radius: 10px;
-      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+      font-size: 16px;
     }
 
-    /* Жасырынып тұратын мәзір */
+    .icon-btn:hover { background: #f1f5f9; }
+
+    .mobile-menu-btn { display: none; }
+
+    @media (max-width: 820px) {
+      .top-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      header { padding: 12px 16px; }
+    }
+
+    /* Мобильді және қосымша бүйірлік мәзір */
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.4);
+      background: rgba(22, 36, 54, 0.35);
       z-index: 90;
     }
-
     .drawer-backdrop.open { display: block; }
 
     .drawer {
       position: fixed;
-      top: 0;
-      left: -300px;
-      width: 285px;
-      max-width: 85vw;
+      top: 0; left: -300px;
+      width: 280px;
       height: 100vh;
       background: #ffffff;
       border-right: 1px solid var(--border);
-      padding: 18px;
+      padding: 20px;
       z-index: 100;
-      overflow-y: auto;
       transition: left 0.22s ease;
-      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.16);
+      overflow-y: auto;
     }
-
     .drawer.open { left: 0; }
 
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-
-    .drawer-top b { font-size: 16px; color: #1e3a8a; }
-
-    .close-drawer-btn {
-      background: #f1f5f9;
-      color: var(--text);
-      padding: 6px 10px;
-    }
-
-    .sidebar-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 14px 0 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .side-btn {
+    .drawer-btn {
       width: 100%;
       text-align: left;
       background: transparent;
-      color: var(--text);
-      border: 1px solid transparent;
-      margin-bottom: 5px;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-dark);
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .drawer-btn:hover { background: #f1f5f9; }
+
+    /* Контейнер */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 22px 48px;
+    }
+
+    /* HERO секция (суреттегідей) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 0 34px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: #4a607a;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title-wrap {
+      border-left: 3px solid #d7c08a;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 4.5vw, 52px);
+      line-height: 1.14;
+      margin: 0;
+      color: #162436;
+      font-weight: 700;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #2c6cb0;
       font-weight: 600;
     }
 
-    .side-btn:hover { background: #f1f5f9; }
-
-    .side-btn.active {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border-color: #bfdbfe;
+    .hero-subtitle {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #1c2e46;
     }
 
-    .container {
-      max-width: 1020px;
-      margin: 22px auto;
-      padding: 0 16px;
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 0 24px;
     }
 
-    .hero-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 65%, #e0f2fe 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 5px 12px;
+    .gold-cta {
+      background: var(--gold-btn);
+      color: #1c2430;
+      border: none;
       border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(212, 170, 74, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .topics-grid {
+    .gold-cta:hover {
+      background: var(--gold-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .atom-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Оқу бөлімдері (3 карточка суреттегідей) */
+    .section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      margin: 8px 0 18px;
+      color: #162436;
+    }
+
+    .section-cards-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .sec-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e6ecf4;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(22, 36, 54, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(22, 36, 54, 0.08);
+    }
+
+    .sec-card.warm {
+      background: linear-gradient(135deg, #fffdf8 0%, #fcf3de 100%);
+      border-color: #f3e4c3;
+    }
+
+    .sec-card.rose {
+      background: linear-gradient(135deg, #fffcfc 0%, #faeded 100%);
+      border-color: #f3dcdc;
+    }
+
+    .sec-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sec-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #eef4fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .sec-card.warm .sec-icon-box { background: #faeccd; }
+    .sec-card.rose .sec-icon-box { background: #f8e0e0; }
+
+    .sec-card h3 {
+      margin: 0 0 3px;
+      font-size: 16.5px;
+      color: #162436;
+    }
+
+    .sec-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Тақырыптар торы */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
-      margin-top: 14px;
     }
 
     .topic-tile {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 4px 14px rgba(22, 36, 54, 0.03);
     }
 
-    .topic-tile h3 {
+    .topic-tile h4 {
       margin: 0 0 6px;
       font-size: 16px;
-      color: #0f172a;
+      color: #162436;
     }
 
-    .tile-actions {
+    /* Ішкі контент карточкалары */
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 22px rgba(22, 36, 54, 0.04);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-top: 0;
+      font-size: 22px;
+      color: #162436;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 10px;
+    }
+
+    .topic-pills {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+    .pill-btn {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #1e3552;
+      color: #ffffff;
+      border-color: #1e3552;
     }
 
     .subtabs {
@@ -233,41 +436,28 @@
     }
 
     .subtab-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text-dark);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .subtab-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    .card h2 {
-      margin-top: 0;
-      font-size: 19px;
-      color: #1e3a8a;
-      border-bottom: 2px solid #eff6ff;
-      padding-bottom: 10px;
+      background: var(--gold-btn);
+      color: #162436;
     }
 
     .formula-box {
-      background: linear-gradient(to right, #eff6ff, #f8fafc);
-      border-left: 4px solid var(--primary);
-      padding: 12px 16px;
+      background: #f6f9fd;
+      border-left: 4px solid #2c6cb0;
+      padding: 13px 16px;
       margin: 14px 0;
       border-radius: 0 10px 10px 0;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .video-wrap {
@@ -289,8 +479,8 @@
     canvas {
       width: 100%;
       border-radius: 12px;
-      border: 1px solid #bae6fd;
-      background: #f0f9ff;
+      border: 1px solid #cbd5e1;
+      background: #f8fbff;
       display: block;
     }
 
@@ -316,7 +506,7 @@
 
     .quiz-q.q-correct { border-color: var(--success-border); background: #f0fdf4; }
     .quiz-q.q-wrong { border-color: var(--danger-border); background: #fef2f2; }
-    .quiz-q p.q-title { margin: 0 0 8px; font-weight: 700; }
+    .quiz-q p.q-title { margin: 0 0 8px; font-weight: 600; }
 
     .option-label {
       display: block;
@@ -346,147 +536,212 @@
       margin-top: 14px;
       padding: 12px 16px;
       border-radius: 10px;
-      font-weight: 700;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
-    }
-
-    input[type="text"] {
-      padding: 8px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #fff;
-      font-size: 14px;
-    }
-
-    button {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
       font-weight: 600;
+      background: #eef4fb;
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-primary {
+      background: #1e3552;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
       font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    button:hover { opacity: 0.94; }
-
-    button.secondary {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
+    .btn-soft {
+      background: #eef4fb;
+      color: #1e3552;
+      border: 1px solid #d5e2f2;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    button.sm {
-      padding: 6px 11px;
-      font-size: 12.5px;
+    input[type="text"] {
+      padding: 9px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
+      margin-top: 12px;
     }
-
     th, td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
       font-size: 14px;
     }
+    th { background: #f1f5f9; }
 
-    th { background: var(--primary-light); color: #1e3a8a; }
-    .stats-strip { font-size: 13px; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 18px 0 28px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">
-      <button type="button" class="menu-toggle-btn" id="openDrawerBtn" aria-label="Мәзірді ашу">☰</button>
-      <div class="brand-icon">⚡</div>
-      <div>
-        <h1 id="mainTitle">Физика Платформасы</h1>
-        <p id="subTitle">Жүктелуде...</p>
-      </div>
+    <div class="brand" id="brandHomeBtn">
+      <!-- Атом белгісі -->
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4">
+        <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(30 32 32)"/>
+        <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(-30 32 32)"/>
+        <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(90 32 32)"/>
+        <circle cx="32" cy="32" r="4.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">ElectroLab</span>
+    </div>
+
+    <nav class="top-nav">
+      <button type="button" id="navHome" class="active">Басты бет</button>
+      <button type="button" id="navTheory">Теория</button>
+      <button type="button" id="navLab">Зертхана</button>
+      <button type="button" id="navPractice">Практика</button>
+      <button type="button" id="navTests">Тесттер</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="searchToggleBtn" title="Іздеу">🔍</button>
+      <button type="button" class="icon-btn" id="navCabinetBtn" title="Жеке кабинет">👤</button>
+      <button type="button" class="icon-btn mobile-menu-btn" id="openDrawerBtn" aria-label="Мәзір">☰</button>
     </div>
   </header>
 
+  <!-- Мобильді мәзір -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="sideDrawer">
-    <div class="drawer-top">
-      <b>Мәзір</b>
-      <button type="button" class="close-drawer-btn" id="closeDrawerBtn">✕</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <b>ElectroLab мәзірі</b>
+      <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
     </div>
-
-    <div class="sidebar-label">Негізгі бөлімдер</div>
-    <button type="button" class="side-btn" id="navCabinet">👤 Жеке кабинет</button>
-    <button type="button" class="side-btn" id="navOverview">🏠 Басты бет</button>
-    <button type="button" class="side-btn" id="navChapterQuiz">📝 Бөлім тесті (15 сұрақ)</button>
-
-    <div class="sidebar-label">Тақырыптар (§ 41–44)</div>
-    <div id="topicMenuList"></div>
+    <button type="button" class="drawer-btn" onclick="goNav('home'); closeDrawer();">🏠 Басты бет</button>
+    <button type="button" class="drawer-btn" onclick="goNav('theory'); closeDrawer();">📖 Теория</button>
+    <button type="button" class="drawer-btn" onclick="goNav('lab'); closeDrawer();">🔬 Зертхана</button>
+    <button type="button" class="drawer-btn" onclick="goNav('practice'); closeDrawer();">🎥 Практика (Видео)</button>
+    <button type="button" class="drawer-btn" onclick="goNav('tests'); closeDrawer();">📝 Тесттер (15 сұрақ)</button>
+    <button type="button" class="drawer-btn" onclick="goNav('cabinet'); closeDrawer();">👤 Жеке кабинет</button>
   </aside>
 
+  <!-- Іздеу жолағы -->
+  <div id="searchBarWrap" style="display:none; background:#fff; border-bottom:1px solid var(--border); padding:12px 24px;">
+    <div style="max-width:720px; margin:0 auto; display:flex; gap:8px;">
+      <input type="text" id="searchInput" style="flex:1;" placeholder="Тақырып немесе ұғым іздеу (мысалы: электролиз, транзистор, вакуум)..." />
+      <button type="button" class="btn-primary" id="searchRunBtn">Іздеу</button>
+    </div>
+    <div id="searchResultsBox" style="max-width:720px; margin:8px auto 0; font-size:13.5px;"></div>
+  </div>
+
   <div class="container">
-    <!-- 1) Басты бет -->
-    <section id="overviewView">
-      <div class="hero-banner">
-        <div class="hero-top">
-          <div>
-            <span class="badge" id="homeProgressBadge">Тапсырылған тест: 0 / 6</span>
-            <h2 style="border:none; margin:10px 0 6px; padding:0;">«Әртүрлі ортадағы электр тогы» тарауы</h2>
-            <p style="margin:0; color:var(--muted); max-width:680px;">
-              Металдар, жартылай өткізгіштер, электролиттер, газдар және вакуумдағы заряд тасымалдаушыларды талдап, формулаларды қолданып есеп шығаруды және виртуалды тәжірибелерді зерттейтін оқу платформасы.
-            </p>
+    <!-- 1. БАСТЫ БЕТ -->
+    <section id="viewHome">
+      <div class="hero-grid">
+        <div>
+          <span class="pill-tag">PHYSICS EDUCATION PLATFORM</span>
+          <div class="hero-title-wrap">
+            <h1 class="hero-title">Физиканы зертте.<br><em>Әлемді таны.</em></h1>
           </div>
-          <button type="button" id="startChapterQuizHeroBtn">📝 Бөлім тесті (15 сұрақ)</button>
+          <p class="hero-subtitle">Әртүрлі ортадағы электр тогы</p>
+          <p class="hero-desc">
+            Физикалық құбылыстарды түсініп, тәжірибе арқылы зерттеп, ғылыми-зерттеу дағдыларыңды дамыт.
+          </p>
+          <button type="button" class="gold-cta" id="heroStartBtn">Оқуды бастау <span>→</span></button>
+        </div>
+
+        <!-- 3D-стильдегі атом иллюстрациясы -->
+        <div class="atom-art">
+          <svg viewBox="0 0 360 320" width="340" height="300">
+            <defs>
+              <radialGradient id="coreGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#8cb3d9"/>
+                <stop offset="100%" stop-color="#3b6291"/>
+              </radialGradient>
+              <radialGradient id="goldSphere" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fff8e6"/>
+                <stop offset="60%" stop-color="#ecc06c"/>
+                <stop offset="100%" stop-color="#b9852f"/>
+              </radialGradient>
+            </defs>
+            <circle cx="185" cy="160" r="115" fill="rgba(167, 199, 231, 0.22)"/>
+            <ellipse cx="185" cy="160" rx="135" ry="48" transform="rotate(-32 185 160)" fill="none" stroke="#8aa6c7" stroke-width="2"/>
+            <ellipse cx="185" cy="160" rx="135" ry="48" transform="rotate(32 185 160)" fill="none" stroke="#8aa6c7" stroke-width="2"/>
+            <ellipse cx="185" cy="160" rx="125" ry="44" transform="rotate(88 185 160)" fill="none" stroke="#a6bdd8" stroke-width="1.6"/>
+            <!-- Орталық ядро -->
+            <circle cx="185" cy="160" r="30" fill="url(#coreGrad)"/>
+            <!-- Электрондар -->
+            <circle cx="255" cy="68" r="11" fill="url(#goldSphere)"/>
+            <circle cx="88" cy="135" r="10" fill="url(#goldSphere)"/>
+            <circle cx="296" cy="182" r="11" fill="url(#coreGrad)"/>
+            <circle cx="152" cy="252" r="9" fill="url(#coreGrad)"/>
+            <path d="M98 72 L102 82 L112 86 L102 90 L98 100 L94 90 L84 86 L94 82 Z" fill="#ebd089"/>
+          </svg>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Тақырыптар тізімі (5 тақырып)</h2>
-        <div class="topics-grid" id="overviewTopicCards"></div>
+      <h2 class="section-heading">Оқу бөлімдері</h2>
+      <div class="section-cards-3">
+        <div class="sec-card" onclick="goNav('theory')">
+          <div class="sec-card-left">
+            <div class="sec-icon-box">📖</div>
+            <div>
+              <h3>Теория</h3>
+              <p>Негізгі ұғымдар мен заңдар</p>
+            </div>
+          </div>
+          <div class="arrow-circle">→</div>
+        </div>
+
+        <div class="sec-card warm" onclick="goNav('lab')">
+          <div class="sec-card-left">
+            <div class="sec-icon-box">⚗️</div>
+            <div>
+              <h3>Зертхана</h3>
+              <p>Эксперимент жаса</p>
+            </div>
+          </div>
+          <div class="arrow-circle">→</div>
+        </div>
+
+        <div class="sec-card rose" onclick="goNav('tests')">
+          <div class="sec-card-left">
+            <div class="sec-icon-box">📋</div>
+            <div>
+              <h3>Тесттер</h3>
+              <p>Білімді тексер</p>
+            </div>
+          </div>
+          <div class="arrow-circle">→</div>
+        </div>
       </div>
 
-      <div class="info-grid">
-        <div class="card">
-          <h2>Тірек формулалар</h2>
-          <p><b>Металл кедергісі:</b> R = R<sub>0</sub>(1 + α · ΔT)</p>
-          <p><b>Ток күші мен тығыздығы:</b> I = |e| · n · S · v<sub>др</sub>, &nbsp; j = I / S</p>
-          <p><b>Фарадей заңы:</b> m = k · I · t</p>
-          <p><b>Газдардағы иондалу:</b> E<sub>i</sub> = q · E · λ</p>
-        </div>
-        <div class="card">
-          <h2>Қызықты физикалық фактілер</h2>
-          <p>• <b>Асқынөткізгіштік:</b> Сынап 4,2 К температурадан төмендегенде кедергісі нөлге дейін түседі; асқынөткізгіштер магниттік левитацияда қолданылады.</p>
-          <p>• <b>Гальваностегия:</b> Электролиз арқылы бұйымдарға мыс, никель немесе алтын қабатын қаптауға болады.</p>
-          <p>• <b>Найзағай:</b> Табиғаттағы қуатты ұшқын разряды.</p>
-        </div>
-      </div>
+      <h2 class="section-heading">Тарау тақырыптары (§ 41–44)</h2>
+      <div class="topics-grid" id="homeTopicsGrid"></div>
     </section>
 
-    <!-- 2) Жеке кабинет -->
-    <section id="cabinetView" class="card" style="display:none;">
-      <h2>Жеке кабинет</h2>
-      <p class="stats-strip">Аты-жөніңді (логинді) сақтап, тақырыптық және бөлім тесттерінің нәтижелерін қара.</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-        <input type="text" id="studentNameInput" placeholder="Оқушының аты-жөні (Логин)" />
-        <button type="button" id="saveStudentBtn">Сақтау</button>
-        <div id="studentStatus" class="stats-strip"></div>
-      </div>
-      <div id="monitoringTableWrap"></div>
-    </section>
+    <!-- 2. ТАҚЫРЫПТЫҚ ОҚУ (Теория / Зертхана / Практика) -->
+    <section id="viewTopic" style="display:none;">
+      <div class="topic-pills" id="topicPillsBar"></div>
 
-    <!-- 3) Тақырып бөлімі -->
-    <section id="topicView" style="display:none;">
       <div class="subtabs">
         <button type="button" class="subtab-btn active" data-tab="theory">📖 Теория</button>
-        <button type="button" class="subtab-btn" data-tab="video">🎥 Видеосабақ</button>
-        <button type="button" class="subtab-btn" data-tab="lab">🔬 Виртуалды зертхана</button>
-        <button type="button" class="subtab-btn" data-tab="quiz">✍️ Тест (5 сұрақ)</button>
+        <button type="button" class="subtab-btn" data-tab="lab">⚗️ Зертхана</button>
+        <button type="button" class="subtab-btn" data-tab="video">🎥 Практика (Видео)</button>
+        <button type="button" class="subtab-btn" data-tab="quiz">✍️ Тақырып тесті (5)</button>
       </div>
 
       <div id="tab-theory" class="card">
@@ -494,35 +749,50 @@
         <div id="theoryContent"></div>
       </div>
 
+      <div id="tab-lab" class="card" style="display:none;">
+        <h2 id="labHeading">Виртуалды зертхана</h2>
+        <canvas id="simCanvas" width="900" height="280"></canvas>
+        <div class="controls" id="simControls"></div>
+      </div>
+
       <div id="tab-video" class="card" style="display:none;">
-        <h2>Видеосабақ (YouTube)</h2>
+        <h2>Видеосабақ және тәжірибелік талдау</h2>
         <div class="video-wrap">
           <iframe id="youtubeFrame" allowfullscreen></iframe>
         </div>
       </div>
 
-      <div id="tab-lab" class="card" style="display:none;">
-        <h2>Виртуалды зертхана (2D симуляция)</h2>
-        <canvas id="simCanvas" width="900" height="280"></canvas>
-        <div class="controls" id="simControls"></div>
-      </div>
-
       <div id="tab-quiz" class="card" style="display:none;">
         <h2>Тақырыптық тест (3 теория + 2 есеп)</h2>
         <div id="topicQuizContainer"></div>
-        <button type="button" id="checkTopicQuizBtn">5 сұрақтық тестті тексеру</button>
+        <button type="button" class="btn-primary" id="checkTopicQuizBtn">Жауаптарды тексеру</button>
         <div id="topicQuizResult"></div>
       </div>
     </section>
 
-    <!-- 4) 15 сұрақтық бөлім тесті -->
-    <section id="chapterQuizView" class="card" style="display:none;">
+    <!-- 3. БӨЛІМ ТЕСТІ (15 СҰРАҚ) -->
+    <section id="viewTests" class="card" style="display:none;">
       <h2>Бөлім бойынша қорытынды тест (15 сұрақ)</h2>
       <div id="chapterQuizContainer"></div>
-      <button type="button" id="checkChapterQuizBtn">15 сұрақтық тестті тексеру</button>
+      <button type="button" class="btn-primary" id="checkChapterQuizBtn">15 сұрақтық тестті тексеру</button>
       <div id="chapterQuizResult"></div>
     </section>
+
+    <!-- 4. ЖЕКЕ КАБИНЕТ -->
+    <section id="viewCabinet" class="card" style="display:none;">
+      <h2>Жеке кабинет және нәтижелер мониторингі</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+        <input type="text" id="studentNameInput" placeholder="Оқушының аты-жөні (Логин)" />
+        <button type="button" class="btn-primary" id="saveStudentBtn">Сақтау</button>
+        <span id="studentStatus" style="font-size:13.5px; color:var(--text-muted);"></span>
+      </div>
+      <div id="monitoringTableWrap"></div>
+    </section>
   </div>
+
+  <footer>
+    ElectroLab &nbsp;•&nbsp; Learn. Explore. Discover.
+  </footer>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

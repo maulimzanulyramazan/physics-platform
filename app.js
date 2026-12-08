@@ -20,6 +20,29 @@ document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
 backdrop.addEventListener("click", closeDrawer);
 
+/* Іздеу панелі */
+document.getElementById("searchToggleBtn").addEventListener("click", () => {
+  const bar = document.getElementById("searchBarWrap");
+  bar.style.display = bar.style.display === "none" ? "block" : "none";
+});
+
+document.getElementById("searchRunBtn").addEventListener("click", () => {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const box = document.getElementById("searchResultsBox");
+  if (!q) {
+    box.innerHTML = "";
+    return;
+  }
+  const matches = PLATFORM_DATA.topics
+    .map((t, idx) => ({ t, idx }))
+    .filter(({ t }) => (t.fullTitle + " " + t.theory).toLowerCase().includes(q));
+
+  box.innerHTML = matches.length
+    ? matches.map(({ t, idx }) => `<div style="padding:4px 0;"><a href="#" onclick="openTopic(${idx}, 'theory'); return false;">${t.fullTitle}</a></div>`).join("")
+    : `<span style="color:#64748b;">Сәйкес тақырып табылмады.</span>`;
+});
+
+/* Жеке кабинет */
 function getStudentName() {
   return (localStorage.getItem("phys_student") || "Қонақ").trim();
 }
@@ -37,17 +60,6 @@ function saveScore(key, scoreText) {
   scores[key] = scoreText;
   localStorage.setItem(getStudentKey(), JSON.stringify(scores));
   renderStudentStatus();
-  updateHomeProgress();
-}
-
-function updateHomeProgress() {
-  const scores = loadScores();
-  const totalTests = PLATFORM_DATA.topics.length + 1;
-  const doneCount = Object.keys(scores).length;
-  const badge = document.getElementById("homeProgressBadge");
-  if (badge) {
-    badge.textContent = `Тапсырылған тест: ${doneCount} / ${totalTests}`;
-  }
 }
 
 function renderStudentStatus() {
@@ -55,24 +67,16 @@ function renderStudentStatus() {
   const input = document.getElementById("studentNameInput");
   if (input) input.value = localStorage.getItem("phys_student") || "";
   const count = Object.keys(loadScores()).length;
-  const status = document.getElementById("studentStatus");
-  if (status) status.textContent = `Оқушы: ${name} | Нәтижелер: ${count}`;
+  const st = document.getElementById("studentStatus");
+  if (st) st.textContent = `Оқушы: ${name} | Тапсырылған тесттер: ${count}`;
 }
 
 document.getElementById("saveStudentBtn").addEventListener("click", () => {
   const val = document.getElementById("studentNameInput").value.trim() || "Оқушы";
   localStorage.setItem("phys_student", val);
   renderStudentStatus();
-  updateHomeProgress();
   renderMonitoring();
 });
-
-document.getElementById("mainTitle").textContent = PLATFORM_DATA.chapterTitle;
-document.getElementById("subTitle").textContent = PLATFORM_DATA.chapterSubtitle;
-
-function clearSidebarActive() {
-  document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
-}
 
 function stopSimIfRunning() {
   if (animId) {
@@ -81,38 +85,65 @@ function stopSimIfRunning() {
   }
 }
 
-function hideAllMainViews() {
+function setActiveTopNav(id) {
+  document.querySelectorAll(".top-nav button").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById(id);
+  if (el) el.classList.add("active");
+}
+
+function hideAllViews() {
   stopSimIfRunning();
-  document.getElementById("overviewView").style.display = "none";
-  document.getElementById("cabinetView").style.display = "none";
-  document.getElementById("topicView").style.display = "none";
-  document.getElementById("chapterQuizView").style.display = "none";
+  document.getElementById("viewHome").style.display = "none";
+  document.getElementById("viewTopic").style.display = "none";
+  document.getElementById("viewTests").style.display = "none";
+  document.getElementById("viewCabinet").style.display = "none";
 }
 
-function buildTopicSidebar() {
-  const list = document.getElementById("topicMenuList");
-  list.innerHTML = "";
-  PLATFORM_DATA.topics.forEach((t, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "side-btn";
-    btn.id = `side_topic_${idx}`;
-    btn.textContent = t.shortTitle;
-    btn.addEventListener("click", () => {
-      openTopic(idx, "theory");
-      closeDrawer();
+function goNav(section) {
+  hideAllViews();
+  if (section === "home") {
+    setActiveTopNav("navHome");
+    document.getElementById("viewHome").style.display = "block";
+    renderHomeTopics();
+  } else if (section === "theory") {
+    setActiveTopNav("navTheory");
+    openTopic(currentTopicIndex, "theory");
+  } else if (section === "lab") {
+    setActiveTopNav("navLab");
+    openTopic(currentTopicIndex, "lab");
+  } else if (section === "practice") {
+    setActiveTopNav("navPractice");
+    openTopic(currentTopicIndex, "video");
+  } else if (section === "tests") {
+    setActiveTopNav("navTests");
+    document.getElementById("viewTests").style.display = "block";
+    renderQuizBlock({
+      questions: PLATFORM_DATA.chapterQuiz15,
+      prefix: "cq",
+      containerId: "chapterQuizContainer",
+      buttonId: "checkChapterQuizBtn",
+      resultId: "chapterQuizResult",
+      scoreKey: "chapter15",
+      label: "Бөлім тесті нәтижесі"
     });
-    list.appendChild(btn);
-  });
+  } else if (section === "cabinet") {
+    setActiveTopNav("");
+    document.getElementById("viewCabinet").style.display = "block";
+    renderStudentStatus();
+    renderMonitoring();
+  }
 }
 
-function openOverview() {
-  hideAllMainViews();
-  clearSidebarActive();
-  document.getElementById("navOverview").classList.add("active");
-  document.getElementById("overviewView").style.display = "block";
-  updateHomeProgress();
+document.getElementById("brandHomeBtn").addEventListener("click", () => goNav("home"));
+document.getElementById("navHome").addEventListener("click", () => goNav("home"));
+document.getElementById("navTheory").addEventListener("click", () => goNav("theory"));
+document.getElementById("navLab").addEventListener("click", () => goNav("lab"));
+document.getElementById("navPractice").addEventListener("click", () => goNav("practice"));
+document.getElementById("navTests").addEventListener("click", () => goNav("tests"));
+document.getElementById("navCabinetBtn").addEventListener("click", () => goNav("cabinet"));
+document.getElementById("heroStartBtn").addEventListener("click", () => openTopic(0, "theory"));
 
+function renderHomeTopics() {
   const summaries = [
     "Еркін электрондар, кедергінің температураға тәуелділігі және асқынөткізгіштік.",
     "Меншікті және қоспалық өткізгіштік, p-n ауысуы, диод пен транзистор.",
@@ -121,46 +152,28 @@ function openOverview() {
     "Термоэлектрондық эмиссия, вакуумдық диод және электронды-сәулелік түтікше."
   ];
 
-  const wrap = document.getElementById("overviewTopicCards");
-  wrap.innerHTML = PLATFORM_DATA.topics.map((t, idx) => `
+  document.getElementById("homeTopicsGrid").innerHTML = PLATFORM_DATA.topics.map((t, idx) => `
     <div class="topic-tile">
       <div>
-        <h3>${t.fullTitle}</h3>
-        <p style="margin:0; font-size:13.5px; color:var(--muted);">${summaries[idx] || ""}</p>
+        <h4>${t.fullTitle}</h4>
+        <p style="margin:0; font-size:13.5px; color:var(--text-muted);">${summaries[idx] || ""}</p>
       </div>
-      <div class="tile-actions">
-        <button type="button" class="sm secondary" onclick="openTopic(${idx}, 'theory')">Теория</button>
-        <button type="button" class="sm secondary" onclick="openTopic(${idx}, 'lab')">Зертхана</button>
-        <button type="button" class="sm" onclick="openTopic(${idx}, 'quiz')">Тест (5)</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-soft" onclick="openTopic(${idx}, 'theory')">Теория</button>
+        <button type="button" class="btn-soft" onclick="openTopic(${idx}, 'lab')">Зертхана</button>
+        <button type="button" class="btn-soft" onclick="openTopic(${idx}, 'quiz')">Тест (5)</button>
       </div>
     </div>
   `).join("");
 }
 
-function openCabinet() {
-  hideAllMainViews();
-  clearSidebarActive();
-  document.getElementById("navCabinet").classList.add("active");
-  document.getElementById("cabinetView").style.display = "block";
-  renderStudentStatus();
-  renderMonitoring();
-}
-
-function openChapterQuiz() {
-  hideAllMainViews();
-  clearSidebarActive();
-  document.getElementById("navChapterQuiz").classList.add("active");
-  document.getElementById("chapterQuizView").style.display = "block";
-
-  renderQuizBlock({
-    questions: PLATFORM_DATA.chapterQuiz15,
-    prefix: "cq",
-    containerId: "chapterQuizContainer",
-    buttonId: "checkChapterQuizBtn",
-    resultId: "chapterQuizResult",
-    scoreKey: "chapter15",
-    label: "Бөлім тесті нәтижесі"
-  });
+function buildTopicPills() {
+  const bar = document.getElementById("topicPillsBar");
+  bar.innerHTML = PLATFORM_DATA.topics.map((t, idx) => `
+    <button type="button" class="pill-btn ${idx === currentTopicIndex ? "active" : ""}" onclick="openTopic(${idx}, '${currentSubTab}')">
+      ${t.shortTitle}
+    </button>
+  `).join("");
 }
 
 function openTopic(idx, tabName = "theory") {
@@ -168,13 +181,12 @@ function openTopic(idx, tabName = "theory") {
   currentSubTab = tabName;
   const topic = PLATFORM_DATA.topics[idx];
 
-  hideAllMainViews();
-  clearSidebarActive();
-  const sideBtn = document.getElementById(`side_topic_${idx}`);
-  if (sideBtn) sideBtn.classList.add("active");
-  document.getElementById("topicView").style.display = "block";
+  hideAllViews();
+  document.getElementById("viewTopic").style.display = "block";
+  buildTopicPills();
 
   document.getElementById("topicHeading").textContent = topic.fullTitle;
+  document.getElementById("labHeading").textContent = "Виртуалды зертхана — " + topic.shortTitle;
   document.getElementById("theoryContent").innerHTML = topic.theory;
   document.getElementById("youtubeFrame").src = `https://www.youtube.com/embed/${topic.youtubeId}`;
 
@@ -193,11 +205,15 @@ function openTopic(idx, tabName = "theory") {
 
 function switchSubTab(tabName) {
   currentSubTab = tabName;
+  if (tabName === "theory") setActiveTopNav("navTheory");
+  if (tabName === "lab") setActiveTopNav("navLab");
+  if (tabName === "video") setActiveTopNav("navPractice");
+
   document.querySelectorAll(".subtab-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === tabName);
   });
 
-  ["theory", "video", "lab", "quiz"].forEach(name => {
+  ["theory", "lab", "video", "quiz"].forEach(name => {
     document.getElementById(`tab-${name}`).style.display = name === tabName ? "block" : "none";
   });
 
@@ -212,23 +228,6 @@ document.querySelectorAll(".subtab-btn").forEach(btn => {
   btn.addEventListener("click", () => switchSubTab(btn.dataset.tab));
 });
 
-document.getElementById("navOverview").addEventListener("click", () => {
-  openOverview();
-  closeDrawer();
-});
-
-document.getElementById("navCabinet").addEventListener("click", () => {
-  openCabinet();
-  closeDrawer();
-});
-
-document.getElementById("navChapterQuiz").addEventListener("click", () => {
-  openChapterQuiz();
-  closeDrawer();
-});
-
-document.getElementById("startChapterQuizHeroBtn").addEventListener("click", openChapterQuiz);
-
 function renderMonitoring() {
   const scores = loadScores();
   const rows = PLATFORM_DATA.topics.map(t => `
@@ -239,7 +238,6 @@ function renderMonitoring() {
   `).join("");
 
   document.getElementById("monitoringTableWrap").innerHTML = `
-    <p>Белсенді оқушы: <b>${getStudentName()}</b></p>
     <table>
       <thead><tr><th>Бөлім / Тақырып</th><th>Нәтиже</th></tr></thead>
       <tbody>
@@ -329,7 +327,7 @@ function startSimulation(labType) {
         <input type="range" id="rngI" min="0" max="5" step="0.5" value="${simState.current}" />
       </label>
       <span id="lblStats">Уақыт: 0.0 с | Катодтағы мыс: 0.00 мг</span>
-      <button type="button" class="secondary" id="resetSimBtn">Қайта бастау</button>
+      <button type="button" class="btn-soft" id="resetSimBtn">Қайта бастау</button>
     `;
     document.getElementById("rngI").oninput = (e) => {
       simState.current = parseFloat(e.target.value);
@@ -435,7 +433,7 @@ function startSimulation(labType) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = labType === "semiconductors" ? "#16a34a" : "#2563eb";
+        ctx.fillStyle = labType === "semiconductors" ? "#16a34a" : "#2c6cb0";
         ctx.fill();
       });
       animId = requestAnimationFrame(genericLoop);
@@ -444,6 +442,4 @@ function startSimulation(labType) {
   }
 }
 
-renderStudentStatus();
-buildTopicSidebar();
-openOverview();
+goNav("home");
