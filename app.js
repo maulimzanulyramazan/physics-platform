@@ -3,6 +3,23 @@ let currentSubTab = "theory";
 let animId = null;
 let simState = { current: 2.0, temp: 20, mass: 0, time: 0 };
 
+const drawer = document.getElementById("sideDrawer");
+const backdrop = document.getElementById("drawerBackdrop");
+
+function openDrawer() {
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+}
+
+function closeDrawer() {
+  drawer.classList.remove("open");
+  backdrop.classList.remove("open");
+}
+
+document.getElementById("openDrawerBtn").onclick = openDrawer;
+document.getElementById("closeDrawerBtn").onclick = closeDrawer;
+backdrop.onclick = closeDrawer;
+
 function getStudentName() {
   return (localStorage.getItem("phys_student") || "Қонақ").trim();
 }
@@ -43,11 +60,19 @@ function clearSidebarActive() {
   document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
 }
 
+function stopSimIfRunning() {
+  if (animId) {
+    cancelAnimationFrame(animId);
+    animId = null;
+  }
+}
+
 function hideAllMainViews() {
+  stopSimIfRunning();
   document.getElementById("overviewView").style.display = "none";
+  document.getElementById("cabinetView").style.display = "none";
   document.getElementById("topicView").style.display = "none";
   document.getElementById("chapterQuizView").style.display = "none";
-  document.getElementById("monitoringView").style.display = "none";
 }
 
 function buildTopicSidebar() {
@@ -58,7 +83,10 @@ function buildTopicSidebar() {
     btn.className = "side-btn";
     btn.id = `side_topic_${idx}`;
     btn.textContent = t.shortTitle;
-    btn.onclick = () => openTopic(idx, currentSubTab);
+    btn.onclick = () => {
+      openTopic(idx, "theory");
+      closeDrawer();
+    };
     list.appendChild(btn);
   });
 }
@@ -79,6 +107,15 @@ function openOverview() {
       <button class="secondary" onclick="openTopic(${idx}, 'theory')">Тақырыпқа өту</button>
     </div>
   `).join("");
+}
+
+function openCabinet() {
+  hideAllMainViews();
+  clearSidebarActive();
+  document.getElementById("navCabinet").classList.add("active");
+  document.getElementById("cabinetView").style.display = "block";
+  renderStudentStatus();
+  renderMonitoring();
 }
 
 function openTopic(idx, tabName = "theory") {
@@ -120,9 +157,8 @@ function switchSubTab(tabName) {
 
   if (tabName === "lab") {
     startSimulation(PLATFORM_DATA.topics[currentTopicIndex].labType);
-  } else if (animId) {
-    cancelAnimationFrame(animId);
-    animId = null;
+  } else {
+    stopSimIfRunning();
   }
 }
 
@@ -130,13 +166,22 @@ document.querySelectorAll(".subtab-btn").forEach(btn => {
   btn.onclick = () => switchSubTab(btn.dataset.tab);
 });
 
-document.getElementById("navOverview").onclick = openOverview;
+document.getElementById("navOverview").onclick = () => {
+  openOverview();
+  closeDrawer();
+};
+
+document.getElementById("navCabinet").onclick = () => {
+  openCabinet();
+  closeDrawer();
+};
 
 document.getElementById("navChapterQuiz").onclick = () => {
   hideAllMainViews();
   clearSidebarActive();
   document.getElementById("navChapterQuiz").classList.add("active");
   document.getElementById("chapterQuizView").style.display = "block";
+  closeDrawer();
 
   renderQuizBlock({
     questions: PLATFORM_DATA.chapterQuiz15,
@@ -149,14 +194,6 @@ document.getElementById("navChapterQuiz").onclick = () => {
   });
 };
 
-document.getElementById("navMonitoring").onclick = () => {
-  hideAllMainViews();
-  clearSidebarActive();
-  document.getElementById("navMonitoring").classList.add("active");
-  document.getElementById("monitoringView").style.display = "block";
-  renderMonitoring();
-};
-
 function renderMonitoring() {
   const scores = loadScores();
   const rows = PLATFORM_DATA.topics.map(t => `
@@ -167,7 +204,7 @@ function renderMonitoring() {
   `).join("");
 
   document.getElementById("monitoringTableWrap").innerHTML = `
-    <p>Оқушы: <b>${getStudentName()}</b></p>
+    <p>Белсенді оқушы: <b>${getStudentName()}</b></p>
     <table>
       <thead><tr><th>Бөлім / Тақырып</th><th>Нәтиже</th></tr></thead>
       <tbody>
@@ -243,7 +280,7 @@ function renderQuizBlock({ questions, prefix, containerId, buttonId, resultId, s
 }
 
 function startSimulation(labType) {
-  if (animId) cancelAnimationFrame(animId);
+  stopSimIfRunning();
   const canvas = document.getElementById("simCanvas");
   const ctx = canvas.getContext("2d");
   const controls = document.getElementById("simControls");
@@ -374,4 +411,4 @@ function startSimulation(labType) {
 
 renderStudentStatus();
 buildTopicSidebar();
-openTopic(0, "theory");
+openOverview();
