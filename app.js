@@ -1,10 +1,14 @@
 let currentTopicIndex = 0;
+let currentSubTab = "theory";
 let animId = null;
 let simState = { current: 2.0, temp: 20, mass: 0, time: 0 };
 
+function getStudentName() {
+  return (localStorage.getItem("phys_student") || "Қонақ").trim();
+}
+
 function getStudentKey() {
-  const name = (localStorage.getItem("phys_student") || "Қонақ").trim();
-  return "phys_scores_" + name;
+  return "phys_scores_" + getStudentName();
 }
 
 function loadScores() {
@@ -19,62 +23,74 @@ function saveScore(key, scoreText) {
 }
 
 function renderStudentStatus() {
-  const name = localStorage.getItem("phys_student") || "Қонақ";
+  const name = getStudentName();
   document.getElementById("studentNameInput").value = localStorage.getItem("phys_student") || "";
-  const scores = loadScores();
-  const count = Object.keys(scores).length;
-  document.getElementById("studentStatus").textContent = `Оқушы: ${name} | Тапсырылған тест: ${count}`;
+  const count = Object.keys(loadScores()).length;
+  document.getElementById("studentStatus").textContent = `Оқушы: ${name} | Нәтижелер: ${count}`;
 }
 
 document.getElementById("saveStudentBtn").addEventListener("click", () => {
   const val = document.getElementById("studentNameInput").value.trim() || "Оқушы";
   localStorage.setItem("phys_student", val);
   renderStudentStatus();
-  renderCurrentView();
+  renderMonitoring();
 });
 
 document.getElementById("mainTitle").textContent = PLATFORM_DATA.chapterTitle;
 document.getElementById("subTitle").textContent = PLATFORM_DATA.chapterSubtitle;
 
-const navBar = document.getElementById("navBar");
+function clearSidebarActive() {
+  document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
+}
 
-function buildNav() {
-  navBar.innerHTML = "";
+function hideAllMainViews() {
+  document.getElementById("overviewView").style.display = "none";
+  document.getElementById("topicView").style.display = "none";
+  document.getElementById("chapterQuizView").style.display = "none";
+  document.getElementById("monitoringView").style.display = "none";
+}
+
+function buildTopicSidebar() {
+  const list = document.getElementById("topicMenuList");
+  list.innerHTML = "";
   PLATFORM_DATA.topics.forEach((t, idx) => {
     const btn = document.createElement("button");
-    btn.className = "nav-btn" + (idx === currentTopicIndex ? " active" : "");
+    btn.className = "side-btn";
+    btn.id = `side_topic_${idx}`;
     btn.textContent = t.shortTitle;
-    btn.onclick = () => {
-      currentTopicIndex = idx;
-      showTopicView();
-    };
-    navBar.appendChild(btn);
+    btn.onclick = () => openTopic(idx, currentSubTab);
+    list.appendChild(btn);
   });
-
-  const chapBtn = document.createElement("button");
-  chapBtn.className = "nav-btn";
-  chapBtn.id = "chapterQuizNavBtn";
-  chapBtn.textContent = "Бөлім тесті (15 сұрақ)";
-  chapBtn.onclick = showChapterQuizView;
-  navBar.appendChild(chapBtn);
 }
 
-function showTopicView() {
+function openOverview() {
+  hideAllMainViews();
+  clearSidebarActive();
+  document.getElementById("navOverview").classList.add("active");
+  document.getElementById("overviewView").style.display = "block";
+
+  const wrap = document.getElementById("overviewTopicCards");
+  wrap.innerHTML = PLATFORM_DATA.topics.map((t, idx) => `
+    <div style="border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div>
+        <b>${t.fullTitle}</b>
+        <div class="stats-strip">Теория • Видео • Зертхана • 5 сұрақтық тест (3 теория + 2 есеп)</div>
+      </div>
+      <button class="secondary" onclick="openTopic(${idx}, 'theory')">Тақырыпқа өту</button>
+    </div>
+  `).join("");
+}
+
+function openTopic(idx, tabName = "theory") {
+  currentTopicIndex = idx;
+  currentSubTab = tabName;
+  const topic = PLATFORM_DATA.topics[idx];
+
+  hideAllMainViews();
+  clearSidebarActive();
+  document.getElementById(`side_topic_${idx}`).classList.add("active");
   document.getElementById("topicView").style.display = "block";
-  document.getElementById("chapterQuizView").style.display = "none";
-  buildNav();
-  renderTopic(PLATFORM_DATA.topics[currentTopicIndex]);
-}
 
-function showChapterQuizView() {
-  document.getElementById("topicView").style.display = "none";
-  document.getElementById("chapterQuizView").style.display = "block";
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("chapterQuizNavBtn").classList.add("active");
-  renderChapterQuiz();
-}
-
-function renderTopic(topic) {
   document.getElementById("topicHeading").textContent = topic.fullTitle;
   document.getElementById("theoryContent").innerHTML = topic.theory;
   document.getElementById("youtubeFrame").src = `https://www.youtube.com/embed/${topic.youtubeId}`;
@@ -89,10 +105,39 @@ function renderTopic(topic) {
     label: "Тақырыптық тест нәтижесі"
   });
 
-  startSimulation(topic.labType);
+  switchSubTab(tabName);
 }
 
-function renderChapterQuiz() {
+function switchSubTab(tabName) {
+  currentSubTab = tabName;
+  document.querySelectorAll(".subtab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+
+  ["theory", "video", "lab", "quiz"].forEach(name => {
+    document.getElementById(`tab-${name}`).style.display = name === tabName ? "block" : "none";
+  });
+
+  if (tabName === "lab") {
+    startSimulation(PLATFORM_DATA.topics[currentTopicIndex].labType);
+  } else if (animId) {
+    cancelAnimationFrame(animId);
+    animId = null;
+  }
+}
+
+document.querySelectorAll(".subtab-btn").forEach(btn => {
+  btn.onclick = () => switchSubTab(btn.dataset.tab);
+});
+
+document.getElementById("navOverview").onclick = openOverview;
+
+document.getElementById("navChapterQuiz").onclick = () => {
+  hideAllMainViews();
+  clearSidebarActive();
+  document.getElementById("navChapterQuiz").classList.add("active");
+  document.getElementById("chapterQuizView").style.display = "block";
+
   renderQuizBlock({
     questions: PLATFORM_DATA.chapterQuiz15,
     prefix: "cq",
@@ -102,9 +147,40 @@ function renderChapterQuiz() {
     scoreKey: "chapter15",
     label: "Бөлім тесті нәтижесі"
   });
+};
+
+document.getElementById("navMonitoring").onclick = () => {
+  hideAllMainViews();
+  clearSidebarActive();
+  document.getElementById("navMonitoring").classList.add("active");
+  document.getElementById("monitoringView").style.display = "block";
+  renderMonitoring();
+};
+
+function renderMonitoring() {
+  const scores = loadScores();
+  const rows = PLATFORM_DATA.topics.map(t => `
+    <tr>
+      <td>${t.fullTitle}</td>
+      <td>${scores[t.id] || "Әлі тапсырылмаған"}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("monitoringTableWrap").innerHTML = `
+    <p>Оқушы: <b>${getStudentName()}</b></p>
+    <table>
+      <thead><tr><th>Бөлім / Тақырып</th><th>Нәтиже</th></tr></thead>
+      <tbody>
+        ${rows}
+        <tr>
+          <td><b>Бөлім бойынша қорытынды тест (15 сұрақ)</b></td>
+          <td><b>${scores["chapter15"] || "Әлі тапсырылмаған"}</b></td>
+        </tr>
+      </tbody>
+    </table>
+  `;
 }
 
-// Тест құрастыру және әр сұрақтың дұрыс/қатесін талдау функциясы
 function renderQuizBlock({ questions, prefix, containerId, buttonId, resultId, scoreKey, label }) {
   const container = document.getElementById(containerId);
   const resBox = document.getElementById(resultId);
@@ -134,14 +210,12 @@ function renderQuizBlock({ questions, prefix, containerId, buttonId, resultId, s
       const fb = document.getElementById(`${prefix}_fb_${qIdx}`);
       const chosen = document.querySelector(`input[name="${prefix}_${qIdx}"]:checked`);
 
-      // Алдыңғы белгілерді тазалау
       box.classList.remove("q-correct", "q-wrong");
       item.options.forEach((_, oIdx) => {
         document.getElementById(`${prefix}_opt_${qIdx}_${oIdx}`).classList.remove("opt-right", "opt-wrong");
       });
 
-      const rightLabel = document.getElementById(`${prefix}_opt_${qIdx}_${item.answer}`);
-      rightLabel.classList.add("opt-right");
+      document.getElementById(`${prefix}_opt_${qIdx}_${item.answer}`).classList.add("opt-right");
 
       if (chosen && parseInt(chosen.value, 10) === item.answer) {
         correct++;
@@ -168,7 +242,6 @@ function renderQuizBlock({ questions, prefix, containerId, buttonId, resultId, s
   };
 }
 
-// 2D Виртуалды зертхана
 function startSimulation(labType) {
   if (animId) cancelAnimationFrame(animId);
   const canvas = document.getElementById("simCanvas");
@@ -209,8 +282,8 @@ function startSimulation(labType) {
       if (simState.current > 0) {
         simState.time += 0.02;
         simState.mass += 0.329 * simState.current * 0.02;
-        document.getElementById("lblStats").textContent =
-          `Уақыт: ${simState.time.toFixed(1)} с | Катодтағы мыс: ${simState.mass.toFixed(2)} мг`;
+        const st = document.getElementById("lblStats");
+        if (st) st.textContent = `Уақыт: ${simState.time.toFixed(1)} с | Катодтағы мыс: ${simState.mass.toFixed(2)} мг`;
       }
 
       const layer = Math.min(24, simState.mass * 0.3);
@@ -299,13 +372,6 @@ function startSimulation(labType) {
   }
 }
 
-function renderCurrentView() {
-  if (document.getElementById("chapterQuizView").style.display === "block") {
-    renderChapterQuiz();
-  } else {
-    renderTopic(PLATFORM_DATA.topics[currentTopicIndex]);
-  }
-}
-
 renderStudentStatus();
-showTopicView();
+buildTopicSidebar();
+openTopic(0, "theory");
