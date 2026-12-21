@@ -43,11 +43,11 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="./assets/image_1a8dbd.jpg" alt="Металдың кристалдық торы және еркін электрондар" />
+          <img src="assets/image_1a8dbd.jpg" alt="Металдың кристалдық торы және еркін электрондар" />
           <figcaption>Сызба 1.1: Кристалдық тор түйіндеріндегі оң иондар мен еркін электрондардың қозғалысы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a8e1d.jpg" alt="Ретсіз жылулық қозғалыс және дрейфтік қозғалыс" />
+          <img src="assets/image_1a8e1d.jpg" alt="Ретсіз жылулық қозғалыс және дрейфтік қозғалыс" />
           <figcaption>Сызба 1.2: (a) Электр өрісінсіз ретсіз қозғалыс; (b) Сыртқы өріс әсерінен электрон дрейфі.</figcaption>
         </figure>
 
@@ -122,19 +122,19 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="./assets/image_1a9124.jpg" alt="Электрон және кемтік қозғалысы" />
+          <img src="assets/image_1a9124.jpg" alt="Электрон және кемтік қозғалысы" />
           <figcaption>Сызба 2.1: Коваленттік байланыстың үзілуі, электрон мен кемтік қозғалысы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a9149.jpg" alt="Электрон-кемтік жұптарының түзілуі" />
+          <img src="assets/image_1a9149.jpg" alt="Электрон-кемтік жұптарының түзілуі" />
           <figcaption>Сызба 2.2: Энергетикалық диаграмма және байланыс сызбасы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a91a1.jpg" alt="n-типті жартылай өткізгіш" />
+          <img src="assets/image_1a91a1.jpg" alt="n-типті жартылай өткізгіш" />
           <figcaption>Сызба 2.3: Донорлық қоспалы n-типті жартылай өткізгіш.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a91db.jpg" alt="p-типті жартылай өткізгіш" />
+          <img src="assets/image_1a91db.jpg" alt="p-типті жартылай өткізгіш" />
           <figcaption>Сызба 2.4: Акцепторлық қоспалы p-типті жартылай өткізгіш.</figcaption>
         </figure>
 
@@ -189,7 +189,7 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="./assets/image_1a94c6.jpg" alt="Электролиттік ванна және иондар қозғалысы" />
+          <img src="assets/image_1a94c6.jpg" alt="Электролиттік ванна және иондар қозғалысы" />
           <figcaption>Сызба 3.1: Тұрақты ток көзіне қосылған электролиттік ваннадағы катион мен анион қозғалысы.</figcaption>
         </figure>
 
@@ -231,21 +231,21 @@ const PLATFORM_DATA = {
           <li><b>Өздік разряд:</b> сыртқы иондатқышсыз жалғасады (<b>ұшқын</b> — найзағай; <b>тәж</b> — сүзгі/принтер; <b>доғалық</b> — дәнекерлеу; <b>солғын</b> — неон шамдары).</li>
         </ul>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a955e.jpg" alt="Газ разрядының вольт-амперлік сипаттамасы" />
+          <img src="assets/image_1a955e.jpg" alt="Газ разрядының вольт-амперлік сипаттамасы" />
           <figcaption>Сызба 4.1: Газ разрядының вольт-амперлік сипаттамасы (қанығу, солғын және доғалық аймақтар).</figcaption>
         </figure>
 
         <h3>II бөлім. Вакуумдағы электр тогы</h3>
         <p>Қыздырылған металдан электрондардың бөлінуі — <b>термоэлектрондық эмиссия</b>. Вакуумдық диод токты негізінен бір бағытта өткізеді.</p>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a95bf.png" alt="Вакуумдық диод және термоэлектрондық эмиссия" />
+          <img src="assets/image_1a95bf.png" alt="Вакуумдық диод және термоэлектрондық эмиссия" />
           <figcaption>Сызба 4.2: Қыздыру қылы (6 В), вакуумдық колба және анод тізбегі (400 В).</figcaption>
         </figure>
 
         <h3>III бөлім. Электронды-сәулелік түтікше (ЭСТ)</h3>
         <p>Катод, басқарушы электрод, үдеткіш анодтар, ауытқытушы пластиналар және люминофорлы экраннан тұрады. Формулалар: <b>F = |e|·E</b>, <b>a = |e|·E / m<sub>e</sub></b>, <b>E<sub>k</sub> = |e|·U</b>.</p>
         <figure class="scheme-figure">
-          <img src="./assets/image_1a988c.png" alt="Электронды-сәулелік түтікшедегі сәуле ауытқуы" />
+          <img src="assets/image_1a988c.png" alt="Электронды-сәулелік түтікшедегі сәуле ауытқуы" />
           <figcaption>Сызба 4.3: Электр өрісіндегі электрондар шоғының ауытқуы (осциллограф принципі).</figcaption>
         </figure>
       `,
