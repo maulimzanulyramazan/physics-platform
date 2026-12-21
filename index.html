@@ -49,6 +49,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
     .brand {
@@ -181,7 +184,7 @@
       padding: 28px 22px 48px;
     }
 
-    /* HERO секция (суреттегідей) */
+    /* HERO секция */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -269,7 +272,7 @@
       align-items: center;
     }
 
-    /* Оқу бөлімдері (3 карточка суреттегідей) */
+    /* Оқу бөлімдері */
     .section-heading {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 26px;
@@ -451,6 +454,7 @@
       color: #162436;
     }
 
+    /* Формулалар: қою, жеке жол, асты-үсті бөлшек */
     .formula-box {
       background: #f6f9fd;
       border-left: 4px solid #2c6cb0;
@@ -458,6 +462,53 @@
       margin: 14px 0;
       border-radius: 0 10px 10px 0;
       font-size: 15.5px;
+      overflow-x: auto;
+    }
+
+    .formula-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 1.06rem;
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 4px;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px 2px;
+    }
+
+    .frac > span:last-child {
+      padding: 2px 6px 0;
+    }
+
+    .formula-unit {
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-size: 0.95rem;
     }
 
     .video-wrap {
@@ -591,6 +642,7 @@
       font-size: 13px;
       padding: 18px 0 28px;
     }
+
     .scheme-figure {
       margin: 16px 0;
       text-align: center;
@@ -598,10 +650,13 @@
     .scheme-figure img {
       display: block;
       max-width: 100%;
+      max-height: 460px;
       height: auto;
       margin: 0 auto;
       border-radius: 12px;
       border: 1px solid var(--border, #d0d7de);
+      background: #fff;
+      padding: 6px;
     }
     .scheme-figure figcaption {
       font-size: 13px;
@@ -698,9 +753,7 @@
             <ellipse cx="185" cy="160" rx="135" ry="48" transform="rotate(-32 185 160)" fill="none" stroke="#8aa6c7" stroke-width="2"/>
             <ellipse cx="185" cy="160" rx="135" ry="48" transform="rotate(32 185 160)" fill="none" stroke="#8aa6c7" stroke-width="2"/>
             <ellipse cx="185" cy="160" rx="125" ry="44" transform="rotate(88 185 160)" fill="none" stroke="#a6bdd8" stroke-width="1.6"/>
-            <!-- Орталық ядро -->
             <circle cx="185" cy="160" r="30" fill="url(#coreGrad)"/>
-            <!-- Электрондар -->
             <circle cx="255" cy="68" r="11" fill="url(#goldSphere)"/>
             <circle cx="88" cy="135" r="10" fill="url(#goldSphere)"/>
             <circle cx="296" cy="182" r="11" fill="url(#coreGrad)"/>
@@ -750,7 +803,7 @@
       <div class="topics-grid" id="homeTopicsGrid"></div>
     </section>
 
-    <!-- 2. ТАҚЫРЫПТЫҚ ОҚУ (Теория / Зертхана / Практика) -->
+    <!-- 2. ТАҚЫРЫПТЫҚ ОҚУ -->
     <section id="viewTopic" style="display:none;">
       <div class="topic-pills" id="topicPillsBar"></div>
 
@@ -758,7 +811,7 @@
         <button type="button" class="subtab-btn active" data-tab="theory">📖 Теория</button>
         <button type="button" class="subtab-btn" data-tab="lab">⚗️ Зертхана</button>
         <button type="button" class="subtab-btn" data-tab="video">🎥 Практика (Видео)</button>
-        <button type="button" class="subtab-btn" data-tab="quiz">✍️ Тақырып тесті (5)</button>
+        <button type="button" class="subtab-btn" data-tab="quiz">✍️ Тақырып тесті (10)</button>
       </div>
 
       <div id="tab-theory" class="card">
@@ -780,7 +833,7 @@
       </div>
 
       <div id="tab-quiz" class="card" style="display:none;">
-        <h2>Тақырыптық тест (3 теория + 2 есеп)</h2>
+        <h2>Тақырыптық тест (10 сұрақ)</h2>
         <div id="topicQuizContainer"></div>
         <button type="button" class="btn-primary" id="checkTopicQuizBtn">Жауаптарды тексеру</button>
         <div id="topicQuizResult"></div>
@@ -811,7 +864,7 @@
     ElectroLab &nbsp;•&nbsp; Learn. Explore. Discover.
   </footer>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

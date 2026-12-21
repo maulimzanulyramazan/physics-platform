@@ -415,7 +415,13 @@ function startSimulation(labType) {
       x: 100 + Math.random() * 700,
       y: 50 + Math.random() * 180
     }));
-
+    function fixRootImagePaths(root) {
+      root.querySelectorAll("img").forEach((img) => {
+        const src = img.getAttribute("src") || "";
+        if (src.startsWith("./assets/")) img.setAttribute("src", src.replace("./assets/", ""));
+        if (src.startsWith("assets/")) img.setAttribute("src", src.replace("assets/", ""));
+      });
+    }
     function genericLoop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#eff6ff";

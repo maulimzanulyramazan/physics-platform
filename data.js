@@ -43,11 +43,11 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="assets/image_1a8dbd.jpg" alt="Металдың кристалдық торы және еркін электрондар" />
+          <img src="image_1a8dbd.jpg" alt="Металдың кристалдық торы және еркін электрондар" />
           <figcaption>Сызба 1.1: Кристалдық тор түйіндеріндегі оң иондар мен еркін электрондардың қозғалысы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="assets/image_1a8e1d.jpg" alt="Ретсіз жылулық қозғалыс және дрейфтік қозғалыс" />
+          <img src="image_1a8e1d.jpg" alt="Ретсіз жылулық қозғалыс және дрейфтік қозғалыс" />
           <figcaption>Сызба 1.2: (a) Электр өрісінсіз ретсіз қозғалыс; (b) Сыртқы өріс әсерінен электрон дрейфі.</figcaption>
         </figure>
 
@@ -57,11 +57,23 @@ const PLATFORM_DATA = {
         </div>
 
         <h3>4. Негізгі формулалар мен өлшем бірліктер</h3>
-        <div class="formula-box">
-          I = q / t &nbsp; (А) &nbsp;|&nbsp;
-          I = |e| · n · S · v<sub>др</sub> &nbsp; (А) &nbsp;|&nbsp;
-          j = I / S = |e| · n · v<sub>др</sub> &nbsp; (А/м²) &nbsp;|&nbsp;
-          R = R₀(1 + α · Δt) &nbsp; (Ом)
+        <div class="formula-stack">
+          <div class="formula-row">
+            <span><i>I</i> = <span class="frac"><span><i>q</i></span><span><i>t</i></span></span></span>
+            <span class="formula-unit">А</span>
+          </div>
+          <div class="formula-row">
+            <span><i>I</i> = |<i>e</i>| · <i>n</i> · <i>S</i> · <i>v</i><sub>др</sub></span>
+            <span class="formula-unit">А</span>
+          </div>
+          <div class="formula-row">
+            <span><i>j</i> = <span class="frac"><span><i>I</i></span><span><i>S</i></span></span> = |<i>e</i>| · <i>n</i> · <i>v</i><sub>др</sub></span>
+            <span class="formula-unit">А/м²</span>
+          </div>
+          <div class="formula-row">
+            <span><i>R</i> = <i>R</i><sub>0</sub>(1 + α · Δ<i>t</i>)</span>
+            <span class="formula-unit">Ом</span>
+          </div>
         </div>
         <ul>
           <li><b>I</b> — ток күші (А), <b>q</b> — заряд (Кл), <b>t</b> — уақыт (с).</li>
@@ -122,19 +134,19 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="assets/image_1a9124.jpg" alt="Электрон және кемтік қозғалысы" />
+          <img src="image_1a9124.jpg" alt="Электрон және кемтік қозғалысы" />
           <figcaption>Сызба 2.1: Коваленттік байланыстың үзілуі, электрон мен кемтік қозғалысы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="assets/image_1a9149.jpg" alt="Электрон-кемтік жұптарының түзілуі" />
+          <img src="image_1a9149.jpg" alt="Электрон-кемтік жұптарының түзілуі" />
           <figcaption>Сызба 2.2: Энергетикалық диаграмма және байланыс сызбасы.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="assets/image_1a91a1.jpg" alt="n-типті жартылай өткізгіш" />
+          <img src="image_1a91a1.jpg" alt="n-типті жартылай өткізгіш" />
           <figcaption>Сызба 2.3: Донорлық қоспалы n-типті жартылай өткізгіш.</figcaption>
         </figure>
         <figure class="scheme-figure">
-          <img src="assets/image_1a91db.jpg" alt="p-типті жартылай өткізгіш" />
+          <img src="image_1a91db.jpg" alt="p-типті жартылай өткізгіш" />
           <figcaption>Сызба 2.4: Акцепторлық қоспалы p-типті жартылай өткізгіш.</figcaption>
         </figure>
 
@@ -189,15 +201,30 @@ const PLATFORM_DATA = {
         </ol>
 
         <figure class="scheme-figure">
-          <img src="assets/image_1a94c6.jpg" alt="Электролиттік ванна және иондар қозғалысы" />
+          <img src="image_1a94c6.jpg" alt="Электролиттік ванна және иондар қозғалысы" />
           <figcaption>Сызба 3.1: Тұрақты ток көзіне қосылған электролиттік ваннадағы катион мен анион қозғалысы.</figcaption>
         </figure>
 
         <h3>3. Фарадей заңдары мен формулалар</h3>
-        <div class="formula-box">
-          m = k · q = k · I · t &nbsp; (кг) &nbsp;|&nbsp;
-          k = M / (F · n) &nbsp; (кг/Кл) &nbsp;|&nbsp;
-          m = (M · I · t) / (F · n) &nbsp; (кг)
+        <div class="formula-stack">
+          <div class="formula-row">
+            <span><i>m</i> = <i>k</i> · <i>q</i> = <i>k</i> · <i>I</i> · <i>t</i></span>
+            <span class="formula-unit">кг</span>
+          </div>
+          <div class="formula-row">
+            <span>
+              <i>k</i> =
+              <span class="frac"><span><i>M</i></span><span><i>F</i> · <i>n</i></span></span>
+            </span>
+            <span class="formula-unit">кг/Кл</span>
+          </div>
+          <div class="formula-row">
+            <span>
+              <i>m</i> =
+              <span class="frac"><span><i>M</i> · <i>I</i> · <i>t</i></span><span><i>F</i> · <i>n</i></span></span>
+            </span>
+            <span class="formula-unit">кг</span>
+          </div>
         </div>
         <p>Мұндағы <b>F ≈ 9,65·10⁴ Кл/моль</b> — Фарадей тұрақтысы, <b>M</b> — молярлық масса, <b>n</b> — ион валенттілігі.</p>
 
@@ -231,21 +258,39 @@ const PLATFORM_DATA = {
           <li><b>Өздік разряд:</b> сыртқы иондатқышсыз жалғасады (<b>ұшқын</b> — найзағай; <b>тәж</b> — сүзгі/принтер; <b>доғалық</b> — дәнекерлеу; <b>солғын</b> — неон шамдары).</li>
         </ul>
         <figure class="scheme-figure">
-          <img src="assets/image_1a955e.jpg" alt="Газ разрядының вольт-амперлік сипаттамасы" />
+          <img src="image_1a955e.jpg" alt="Газ разрядының вольт-амперлік сипаттамасы" />
           <figcaption>Сызба 4.1: Газ разрядының вольт-амперлік сипаттамасы (қанығу, солғын және доғалық аймақтар).</figcaption>
         </figure>
 
         <h3>II бөлім. Вакуумдағы электр тогы</h3>
         <p>Қыздырылған металдан электрондардың бөлінуі — <b>термоэлектрондық эмиссия</b>. Вакуумдық диод токты негізінен бір бағытта өткізеді.</p>
         <figure class="scheme-figure">
-          <img src="assets/image_1a95bf.png" alt="Вакуумдық диод және термоэлектрондық эмиссия" />
+          <img src="image_1a95bf.png" alt="Вакуумдық диод және термоэлектрондық эмиссия" />
           <figcaption>Сызба 4.2: Қыздыру қылы (6 В), вакуумдық колба және анод тізбегі (400 В).</figcaption>
         </figure>
 
         <h3>III бөлім. Электронды-сәулелік түтікше (ЭСТ)</h3>
-        <p>Катод, басқарушы электрод, үдеткіш анодтар, ауытқытушы пластиналар және люминофорлы экраннан тұрады. Формулалар: <b>F = |e|·E</b>, <b>a = |e|·E / m<sub>e</sub></b>, <b>E<sub>k</sub> = |e|·U</b>.</p>
+        <p>Катод, басқарушы электрод, үдеткіш анодтар, ауытқытушы пластиналар және люминофорлы экраннан тұрады. 
+        <h3>Формулалар</h3> 
+        <div class="formula-stack">
+          <div class="formula-row">
+            <span><i>F</i> = |<i>e</i>| · <i>E</i></span>
+            <span class="formula-unit">Н</span>
+          </div>
+          <div class="formula-row">
+            <span>
+              <i>a</i> =
+              <span class="frac"><span>|<i>e</i>| · <i>E</i></span><span><i>m</i><sub>e</sub></span></span>
+            </span>
+            <span class="formula-unit">м/с²</span>
+          </div>
+          <div class="formula-row">
+            <span><i>E</i><sub>k</sub> = |<i>e</i>| · <i>U</i></span>
+            <span class="formula-unit">Дж</span>
+          </div>
+        </div>
         <figure class="scheme-figure">
-          <img src="assets/image_1a988c.png" alt="Электронды-сәулелік түтікшедегі сәуле ауытқуы" />
+          <img src="image_1a988c.png" alt="Электронды-сәулелік түтікшедегі сәуле ауытқуы" />
           <figcaption>Сызба 4.3: Электр өрісіндегі электрондар шоғының ауытқуы (осциллограф принципі).</figcaption>
         </figure>
       `,
