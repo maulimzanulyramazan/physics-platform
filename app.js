@@ -191,7 +191,7 @@ function openTopic(idx, tabName = "theory") {
   document.getElementById("youtubeFrame").src = `https://www.youtube.com/embed/${topic.youtubeId}`;
 
   renderQuizBlock({
-    questions: topic.quiz5,
+    questions: topic.quiz10,
     prefix: "tq",
     containerId: "topicQuizContainer",
     buttonId: "checkTopicQuizBtn",
