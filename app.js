@@ -175,7 +175,294 @@ function buildTopicPills() {
     </button>
   `).join("");
 }
+function initBenchResistanceLab() {
+  const canvas = document.getElementById("benchLabCanvas");
+  const listEl = document.getElementById("benchMetalList");
+  const t0El = document.getElementById("benchT0");
+  const t1El = document.getElementById("benchT1");
+  const r0El = document.getElementById("benchR0");
+  const rtEl = document.getElementById("benchRt");
+  const badgeEl = document.getElementById("benchTempBadge");
+  const noteEl = document.getElementById("benchFormulaNote");
+  const startBtn = document.getElementById("benchStartBtn");
+  const pauseBtn = document.getElementById("benchPauseBtn");
+  const resetBtn = document.getElementById("benchResetBtn");
+  if (!canvas || !listEl || !startBtn || !pauseBtn || !resetBtn) return;
 
+  if (window._benchLabTimer) {
+    clearInterval(window._benchLabTimer);
+    window._benchLabTimer = null;
+  }
+
+  const metals = [
+    { name: "Мыс", alpha: 0.0043, r0: 5.60 },
+    { name: "Алюминий", alpha: 0.0039, r0: 4.80 },
+    { name: "Вольфрам", alpha: 0.0045, r0: 6.40 },
+    { name: "Жез", alpha: 0.0018, r0: 5.10 },
+    { name: "Күміс", alpha: 0.0038, r0: 3.90 },
+    { name: "Болат", alpha: 0.0060, r0: 7.20 },
+    { name: "Титан", alpha: 0.0038, r0: 8.50 },
+    { name: "Темір", alpha: 0.0065, r0: 6.90 },
+    { name: "Платина", alpha: 0.0039, r0: 7.80 },
+    { name: "Алтын", alpha: 0.0034, r0: 4.40 }
+  ];
+
+  let selectedIdx = 0;
+  const t0 = 20;
+  let temp = 20;
+  let seconds = 0;
+  let running = false;
+  const ctx = canvas.getContext("2d");
+
+  function currentR() {
+    const m = metals[selectedIdx];
+    return m.r0 * (1 + m.alpha * (temp - t0));
+  }
+
+  function renderMetalList() {
+    listEl.innerHTML = "";
+    metals.forEach((m, i) => {
+      const row = document.createElement("label");
+      row.className = "bench-metal-item" + (i === selectedIdx ? " active" : "");
+      row.innerHTML = `<input type="radio" name="benchMetal" ${i === selectedIdx ? "checked" : ""}><span>${m.name}</span>`;
+      row.addEventListener("change", () => {
+        selectedIdx = i;
+        renderMetalList();
+        draw();
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  function draw() {
+    const m = metals[selectedIdx];
+    const rt = currentR();
+
+    t0El.textContent = `${t0} °C`;
+    t1El.textContent = `${Math.round(temp)} °C`;
+    r0El.textContent = `${m.r0.toFixed(2)} Ом`;
+    rtEl.textContent = `${rt.toFixed(2)} Ом`;
+    badgeEl.textContent = `${Math.round(temp)} °C • ${seconds} с`;
+    noteEl.textContent = `${m.name}: α = ${m.alpha.toFixed(4)} К⁻¹ | R = R₀(1 + α(t − t₀)) = ${rt.toFixed(2)} Ом`;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const deskY = 305;
+    ctx.clearRect(0, 0, w, h);
+
+    // Зертхана фоны мен үстел
+    const bg = ctx.createLinearGradient(0, 0, 0, deskY);
+    bg.addColorStop(0, "#dbeafe");
+    bg.addColorStop(1, "#f8fafc");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, deskY);
+
+    ctx.fillStyle = "#cbd5e1";
+    for (let x = 70; x < w - 60; x += 210) {
+      ctx.fillRect(x, 26, 150, 52);
+    }
+
+    ctx.fillStyle = "#5f6858";
+    ctx.fillRect(0, deskY, w, h - deskY);
+    ctx.fillStyle = "#475042";
+    ctx.fillRect(0, deskY, w, 6);
+
+    // Мультиметр (Fluke стилі)
+    ctx.fillStyle = "#f59e0b";
+    ctx.strokeStyle = "#92400e";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(36, 42, 182, 326, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.roundRect(56, 68, 142, 78, 8);
+    ctx.fill();
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 36px monospace";
+    ctx.fillText(rt.toFixed(2), 72, 120);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("Ω", 174, 120);
+
+    // Дөңгелек қосқыш
+    ctx.fillStyle = "#334155";
+    ctx.beginPath();
+    ctx.arc(127, 214, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(123, 176, 8, 32);
+
+    // Қызыл және қара ұялар
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.arc(86, 332, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(168, 332, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Тіреу мен стакан
+    const bx = 340, by = 148, bw = 152, bh = 178;
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(bx + 12, by + bh);
+    ctx.lineTo(bx - 16, deskY + 46);
+    ctx.moveTo(bx + bw - 12, by + bh);
+    ctx.lineTo(bx + bw + 16, deskY + 46);
+    ctx.stroke();
+
+    // Спирт шамы / жалын
+    ctx.fillStyle = "#b45309";
+    ctx.beginPath();
+    ctx.ellipse(bx + bw / 2, deskY + 34, 58, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (running || temp > t0) {
+      const fh = running ? 34 : 18;
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(bx + bw / 2 - 14, deskY + 24);
+      ctx.quadraticCurveTo(bx + bw / 2, deskY + 24 - fh, bx + bw / 2 + 14, deskY + 24);
+      ctx.fill();
+    }
+
+    // Су мен колба
+    const waterRatio = Math.min(1, 0.58 + (temp - t0) * 0.0012);
+    const waterH = bh * waterRatio;
+    ctx.fillStyle = "rgba(56, 189, 248, 0.34)";
+    ctx.fillRect(bx + 4, by + bh - waterH, bw - 8, waterH - 3);
+
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(bx, by, bw, bh);
+
+    // Іштегі катушка (металл үлгісі)
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 3;
+    for (let y = by + 76; y < by + bh - 16; y += 12) {
+      ctx.beginPath();
+      ctx.moveTo(bx + 44, y);
+      ctx.lineTo(bx + bw - 44, y);
+      ctx.stroke();
+    }
+
+    // Сымдар
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(86, 342);
+    ctx.bezierCurveTo(86, 425, bx + 44, 425, bx + 44, by + 76);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.moveTo(168, 342);
+    ctx.bezierCurveTo(168, 438, bx + bw - 44, 438, bx + bw - 44, by + 76);
+    ctx.stroke();
+
+    // Термометр
+    const tx = 582, ty = 54, tw = 42, th = 278;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, th, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    const ratio = Math.max(0, Math.min(1, (temp + 20) / 140));
+    const fillH = ratio * (th - 36);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(tx + 14, ty + th - 26 - fillH, 14, fillH);
+    ctx.beginPath();
+    ctx.arc(tx + tw / 2, ty + th - 12, 21, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "11px sans-serif";
+    [100, 80, 60, 40, 20, 0].forEach((deg) => {
+      const r = (deg + 20) / 140;
+      const ly = ty + th - 26 - r * (th - 36);
+      ctx.beginPath();
+      ctx.moveTo(tx + tw, ly);
+      ctx.lineTo(tx + tw + 10, ly);
+      ctx.stroke();
+      ctx.fillText(`${deg}°`, tx + tw + 14, ly + 4);
+    });
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 17px sans-serif";
+    ctx.fillText(`+${Math.round(temp)} °C`, tx - 8, deskY + 64);
+
+    // Секундомер
+    const sx = 795, sy = 315, sr = 64;
+    ctx.fillStyle = "#f8fafc";
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const ang = (i * Math.PI) / 6 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(sx + Math.cos(ang) * (sr - 10), sy + Math.sin(ang) * (sr - 10));
+      ctx.lineTo(sx + Math.cos(ang) * (sr - 3), sy + Math.sin(ang) * (sr - 3));
+      ctx.stroke();
+    }
+
+    const handAng = ((seconds % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + Math.cos(handAng) * (sr - 16), sy + Math.sin(handAng) * (sr - 16));
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 16px monospace";
+    ctx.fillText(`${seconds} с`, sx - 20, sy + 28);
+  }
+
+  startBtn.onclick = () => {
+    if (running) return;
+    running = true;
+    window._benchLabTimer = setInterval(() => {
+      seconds += 1;
+      if (temp < 100) temp += 1.2;
+      draw();
+    }, 250);
+  };
+
+  pauseBtn.onclick = () => {
+    running = false;
+    if (window._benchLabTimer) {
+      clearInterval(window._benchLabTimer);
+      window._benchLabTimer = null;
+    }
+    draw();
+  };
+
+  resetBtn.onclick = () => {
+    running = false;
+    if (window._benchLabTimer) {
+      clearInterval(window._benchLabTimer);
+      window._benchLabTimer = null;
+    }
+    temp = t0;
+    seconds = 0;
+    draw();
+  };
+
+  renderMetalList();
+  draw();
+}
 function openTopic(idx, tabName = "theory") {
   currentTopicIndex = idx;
   currentSubTab = tabName;
@@ -188,6 +475,7 @@ function openTopic(idx, tabName = "theory") {
   document.getElementById("topicHeading").textContent = topic.fullTitle;
   document.getElementById("labHeading").textContent = "Виртуалды зертхана — " + topic.shortTitle;
   document.getElementById("theoryContent").innerHTML = topic.theory;
+  initBenchResistanceLab();
   document.getElementById("youtubeFrame").src = `https://www.youtube.com/embed/${topic.youtubeId}`;
 
   renderQuizBlock({
@@ -201,6 +489,79 @@ function openTopic(idx, tabName = "theory") {
   });
 
   switchSubTab(tabName);
+}
+function initMetalTempLab() {
+  const canvas = document.getElementById("metalLabCanvas");
+  const select = document.getElementById("metalSelect");
+  const tempInput = document.getElementById("metalTempInput");
+  const tempVal = document.getElementById("metalTempVal");
+  const r0Input = document.getElementById("metalR0Input");
+  const result = document.getElementById("metalLabResult");
+  if (!canvas || !select || !tempInput || !r0Input || !result) return;
+
+  const ctx = canvas.getContext("2d");
+
+  function draw() {
+    const alpha = Number(select.value);
+    const metalName = select.options[select.selectedIndex].dataset.name;
+    const t = Number(tempInput.value);
+    const R0 = Math.max(1, Number(r0Input.value) || 10);
+    const R = R0 * (1 + alpha * t);
+
+    tempVal.textContent = `${t} °C`;
+    result.textContent = `${metalName}: R(0°C) = ${R0.toFixed(2)} Ом → R(${t}°C) = ${R.toFixed(2)} Ом (ΔR = ${(R - R0).toFixed(2)} Ом)`;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const padL = 56, padR = 24, padT = 24, padB = 42;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const maxT = 500;
+    const maxR = R0 * (1 + 0.0045 * maxT);
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Осьтер
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, h - padB);
+    ctx.lineTo(w - padR, h - padB);
+    ctx.stroke();
+
+    // R(t) түзуі
+    ctx.strokeStyle = "#2563eb";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let xTemp = 0; xTemp <= maxT; xTemp += 10) {
+      const rVal = R0 * (1 + alpha * xTemp);
+      const px = padL + (xTemp / maxT) * plotW;
+      const py = h - padB - (rVal / maxR) * plotH;
+      if (xTemp === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Ағымдағы нүкте
+    const curX = padL + (t / maxT) * plotW;
+    const curY = h - padB - (R / maxR) * plotH;
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Қолтаңбалар
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "12px sans-serif";
+    ctx.fillText("R (Ом)", 10, padT + 6);
+    ctx.fillText("t (°C)", w - padR - 22, h - 10);
+    ctx.fillText("0", padL - 10, h - padB + 16);
+    ctx.fillText("500°C", padL + plotW - 28, h - padB + 16);
+  }
+
+  [select, tempInput, r0Input].forEach((el) => el.addEventListener("input", draw));
+  draw();
 }
 
 function switchSubTab(tabName) {

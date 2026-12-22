@@ -94,24 +94,47 @@ const PLATFORM_DATA = {
         <h3>6. Өмірлік мысалдар және технологияда қолданылуы</h3>
         <p>Мыс/алюминий сымдар, қыздыру шамының вольфрам қыл (жіп) кедергісінің өсуі (қосылған сәтте суық қылдың кедергісі аз болғандықтан, шамдар көбіне дәл қосқан кезде күйіп кетеді); кедергі термометрлері (платина термометрлері); технологияда — МРТ томографтары, магниттік левитация пойыздары (маглев), қуатты электромагниттер, бөлшектер үдеткіштері.</p>
         
-        <div class="lab-embed-card">
-          <h4>Виртуалды зертхана: Металдардың кедергісінің температураға тәуелділігі</h4>
-          <iframe
-            src="https://efizika.ru/html5/109/index.html"
-            title="Металдардың кедергісінің температуралық коэффициентін анықтау"
-            width="100%"
-            height="560"
-            loading="lazy"
-            allowfullscreen
-          ></iframe>
-          <p class="lab-fallback">
-            Егер симуляция рамка ішінде ашылмаса:
-            <a href="https://efizika.ru/html5/109/index.html" target="_blank" rel="noopener noreferrer">
-              efizika.ru зертханасын жаңа бетте ашу
+        <div class="lab-embed-card bench-lab-card">
+          <div class="bench-header">
+            <div>
+              <h4>Металдардың кедергісінің температуралық коэффициентін анықтау</h4>
+              <span class="bench-sub">Виртуалды зертханалық қондырғы (§ 41)</span>
+            </div>
+            <a href="https://efizika.ru/html5/109/index.html" target="_blank" rel="noopener noreferrer" class="bench-ext-link">
+              Түпнұсқа бет (жаңа қойынды)
             </a>
-          </p>
-        </div>
+          </div>
         
+          <canvas id="benchLabCanvas" width="920" height="430"></canvas>
+        
+          <div class="bench-panel">
+            <div class="bench-col">
+              <div class="bench-col-title">Металл</div>
+              <div id="benchMetalList" class="bench-metal-list"></div>
+            </div>
+        
+            <div class="bench-col">
+              <div class="bench-col-title">Қондырғы параметрлері</div>
+              <div class="bench-kv"><span>Көлем V</span><b id="benchV">1.0 л</b></div>
+              <div class="bench-kv"><span>Бастапқы температура t₀</span><b id="benchT0">20 °C</b></div>
+              <div class="bench-kv"><span>Ағымдағы температура t₁</span><b id="benchT1">20 °C</b></div>
+              <div class="bench-kv"><span>Бастапқы кедергі R₀</span><b id="benchR0">5.60 Ом</b></div>
+              <div class="bench-kv"><span>Қазіргі кедергі R_t</span><b id="benchRt">5.60 Ом</b></div>
+        
+              <div class="bench-controls">
+                <div class="bench-readout" id="benchTempBadge">20 °C • 0 с</div>
+                <div class="bench-btns">
+                  <button type="button" id="benchStartBtn" class="btn-primary">Пуск</button>
+                  <button type="button" id="benchPauseBtn">Пауза</button>
+                  <button type="button" id="benchResetBtn">Сброс</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+          <p id="benchFormulaNote" class="bench-note"></p>
+        </div>
+
         <h3>7. Есеп шығару үлгілері және қосымша талдау</h3>
         <p><b>1-есеп:</b> R₀ = 10 Ом, Δt = 100 К, α = 0,004 К⁻¹. <b>Шешуі:</b> R = 10 · (1 + 0,004 · 100) = <b>14 Ом</b>.</p>
         <p><b>2-есеп (ток тығыздығы):</b> Сымның көлденең қима ауданы S = 2 мм² = 2·10⁻⁶ м², ток күші I = 6 А. <b>Шешуі:</b> j = I / S = 6 / (2·10⁻⁶) = <b>3·10⁶ А/м²</b>.</p>
